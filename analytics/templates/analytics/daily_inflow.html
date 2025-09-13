@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Daily Patient Inflow</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Daily Patient Inflow</h2>
+  <canvas id="inflowChart" width="900" height="300"></canvas>
+
+  <script>
+    // Example date-range params (optional) - you can read user input to modify these
+    const params = new URLSearchParams({
+      // start: '2025-09-01',
+      // end: '2025-09-30'
+    });
+
+    fetch(`/api/analytics/charts/daily-inflow/?${params.toString()}`)
+      .then(r => r.json())
+      .then(json => {
+        const labels = json.labels || [];
+        const data = json.data || [];
+
+        const ctx = document.getElementById('inflowChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Patients per day',
+              data: data
+            }]
+          },
+          options: {}
+        });
+      })
+      .catch(err => {
+        console.error('Failed to load chart data', err);
+      });
+  </script>
+</body>
+</html>
